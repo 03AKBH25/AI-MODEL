@@ -1,0 +1,11 @@
+# Core Deep Learning & Numerical Stack
+torch>=2.5.0
+numpy>=1.26.0
+pandas>=2.2.0
+matplotlib>=3.9.0
+
+# Optional Dataset Loading
+datasets>=3.0.0
+
+# Testing
+pytest>=8.0.0
