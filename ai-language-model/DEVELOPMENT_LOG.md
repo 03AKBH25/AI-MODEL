@@ -42,6 +42,15 @@ To fit comfortably within 4GB VRAM (or train smoothly on CPU):
   - `tokenizer/artifacts/bpe_tokenizer.json`
   - `logs/training_metrics.csv` and `logs/loss_curve.png`
 
-## 5. Outstanding Issues / Next Steps
-- **CUDA Wheels**: To run training on the GTX 1650 GPU instead of CPU fallback, install CUDA PyTorch wheels (`uv pip install torch --index-url https://download.pytorch.org/whl/cu126`) on a network/environment where `download.pytorch.org` TLS verification succeeds.
+## 5. Step 2: FastAPI Backend & React GUI
+- **Backend (`backend/`)**:
+  - `backend/app/config.py`: Env-var settings (`MODEL_CHECKPOINT_PATH`, `MODEL_DEVICE`, `CORS_ORIGINS`, `MAX_ALLOWED_TOKENS`, `AUTO_LOAD_MODEL`).
+  - `backend/app/services/model_service.py`: Isolated `ModelService` wrapping Step 1's `InferenceEngine` and `load_checkpoint` with `asyncio.Lock` serialization (preventing concurrent GPU OOM) and `asyncio.to_thread` offloading.
+  - `backend/app/routes/api.py`: `GET /api/health`, `GET /api/model-info`, `POST /api/chat`, `POST /api/generate`, and `POST /api/model/load`.
+- **Frontend (`frontend/`)**:
+  - React + TypeScript + Tailwind CSS + Lucide React (`Sidebar`, `StatusBar`, `WelcomeScreen`, `MessageBubble` with fenced code block rendering & copy buttons, `ChatInput`, `SettingsPanel` with sampling sliders & checkpoint switcher).
+  - Verified with `pytest` (`tests/test_backend.py` + all Step 1 tests) and `vitest` (`src/test/ChatPage.test.tsx`) + `tsc -b && vite build`.
+
+## 6. Outstanding Issues / Next Steps
+- **CUDA Wheels**: To run training/inference on the GTX 1650 GPU instead of CPU fallback, install CUDA PyTorch wheels (`uv pip install torch --index-url https://download.pytorch.org/whl/cu126`) on a network/environment where `download.pytorch.org` TLS verification succeeds.
 - **Larger Corpus**: The sample corpus (`9.16 KB`) is intentionally tiny for quick end-to-end verification; training on a larger clean text dataset (e.g., 1–10 MB of stories/books) with `max_steps=2000+` will produce much richer and more fluent generations.

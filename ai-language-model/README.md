@@ -19,6 +19,8 @@ ai-language-model/
 ├── tests/           # Pytest unit & end-to-end tests
 ├── checkpoints/     # Saved model checkpoints (best_model.pt, last_model.pt)
 ├── logs/            # Training metrics CSV and loss_curve.png
+├── backend/         # FastAPI REST API wrapping the local InferenceEngine
+├── frontend/        # React + TypeScript + Tailwind CSS + Lucide GUI ("My AI")
 ├── DEVELOPMENT_LOG.md
 └── requirements.txt
 ```
@@ -71,3 +73,18 @@ python scripts/generate.py --interactive
 ```powershell
 python scripts/evaluate.py
 ```
+
+### 5. Launch the Web GUI ("My AI")
+
+Terminal 1 — FastAPI Backend:
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Terminal 2 — React + Vite Frontend:
+```powershell
+npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --port 5173
+```
+
+Then open `http://127.0.0.1:5173` in your browser.
+
